@@ -1,0 +1,1831 @@
+[
+  {
+    "id": "1",
+    "type": "reading",
+    "prompt": "時鐘現在是幾時幾分？",
+    "options": [
+      "3 時",
+      "3 時 30 分",
+      "6 時 15 分",
+      "12 時 15 分"
+    ],
+    "clock": {
+      "hour": 3,
+      "minute": 0
+    }
+  },
+  {
+    "id": "2",
+    "type": "reading",
+    "prompt": "仔細看，現在是幾時幾分？",
+    "options": [
+      "8 時",
+      "8 時 30 分",
+      "6 時 40 分",
+      "9 時 30 分"
+    ],
+    "clock": {
+      "hour": 8,
+      "minute": 30
+    }
+  },
+  {
+    "id": "3",
+    "type": "reading",
+    "prompt": "這個時鐘表示什麼時間？",
+    "options": [
+      "10 時 15 分",
+      "3 時 50 分",
+      "10 時 30 分",
+      "11 時 15 分"
+    ],
+    "clock": {
+      "hour": 10,
+      "minute": 15
+    }
+  },
+  {
+    "id": "4",
+    "type": "reading",
+    "prompt": "現在是幾時幾分？",
+    "options": [
+      "7 時 45 分",
+      "9 時 35 分",
+      "7 時 15 分",
+      "8 時 45 分"
+    ],
+    "clock": {
+      "hour": 7,
+      "minute": 45
+    }
+  },
+  {
+    "id": "5",
+    "type": "reading",
+    "prompt": "小時鐘告訴我們幾時幾分？",
+    "options": [
+      "2 時 10 分",
+      "2 時 20 分",
+      "4 時 10 分",
+      "2 時 40 分"
+    ],
+    "clock": {
+      "hour": 2,
+      "minute": 20
+    }
+  },
+  {
+    "id": "6",
+    "type": "reading",
+    "prompt": "讀一讀，時鐘上是幾時幾分？",
+    "options": [
+      "11 時 25 分",
+      "5 時 55 分",
+      "11 時 5 分",
+      "12 時 25 分"
+    ],
+    "clock": {
+      "hour": 11,
+      "minute": 25
+    }
+  },
+  {
+    "id": "7",
+    "type": "reading",
+    "prompt": "時鐘上的時間是哪一個？",
+    "options": [
+      "4 時 50 分",
+      "10 時 20 分",
+      "5 時 50 分",
+      "4 時 10 分"
+    ],
+    "clock": {
+      "hour": 4,
+      "minute": 50
+    }
+  },
+  {
+    "id": "8",
+    "type": "reading",
+    "prompt": "最後一個時鐘，現在幾時幾分？",
+    "options": [
+      "12 時 5 分",
+      "1 時",
+      "12 時 10 分",
+      "1 時 5 分"
+    ],
+    "clock": {
+      "hour": 12,
+      "minute": 5
+    }
+  },
+  {
+    "id": "9",
+    "type": "conversion",
+    "prompt": "1 小時等於幾分鐘？",
+    "options": [
+      "30 分鐘",
+      "60 分鐘",
+      "100 分鐘",
+      "12 分鐘"
+    ]
+  },
+  {
+    "id": "10",
+    "type": "conversion",
+    "prompt": "半小時等於幾分鐘？",
+    "options": [
+      "15 分鐘",
+      "20 分鐘",
+      "30 分鐘",
+      "60 分鐘"
+    ]
+  },
+  {
+    "id": "11",
+    "type": "conversion",
+    "prompt": "2 小時等於幾分鐘？",
+    "options": [
+      "60 分鐘",
+      "90 分鐘",
+      "120 分鐘",
+      "200 分鐘"
+    ]
+  },
+  {
+    "id": "12",
+    "type": "conversion",
+    "prompt": "90 分鐘是幾小時幾分鐘？",
+    "options": [
+      "1 小時 30 分鐘",
+      "1 小時 10 分鐘",
+      "2 小時",
+      "9 小時"
+    ]
+  },
+  {
+    "id": "13",
+    "type": "conversion",
+    "prompt": "1 小時 15 分鐘共有幾分鐘？",
+    "options": [
+      "65 分鐘",
+      "75 分鐘",
+      "115 分鐘",
+      "45 分鐘"
+    ]
+  },
+  {
+    "id": "14",
+    "type": "conversion",
+    "prompt": "120 分鐘等於幾小時？",
+    "options": [
+      "1 小時",
+      "2 小時",
+      "3 小時",
+      "12 小時"
+    ]
+  },
+  {
+    "id": "15",
+    "type": "elapsed",
+    "prompt": "小晴 9 時開始畫畫，9 時 30 分畫完。她畫了多久？",
+    "options": [
+      "15 分鐘",
+      "30 分鐘",
+      "60 分鐘",
+      "90 分鐘"
+    ]
+  },
+  {
+    "id": "16",
+    "type": "elapsed",
+    "prompt": "10 時 15 分開始下課，休息 10 分鐘後是幾時幾分？",
+    "options": [
+      "10 時 20 分",
+      "10 時 25 分",
+      "10 時 30 分",
+      "11 時 15 分"
+    ]
+  },
+  {
+    "id": "17",
+    "type": "elapsed",
+    "prompt": "小宇 3 時 40 分出門，20 分鐘後到公園。到達時是幾時？",
+    "options": [
+      "3 時 50 分",
+      "4 時",
+      "4 時 20 分",
+      "5 時"
+    ]
+  },
+  {
+    "id": "18",
+    "type": "elapsed",
+    "prompt": "故事從 2 時 50 分說到 3 時 10 分，一共多久？",
+    "options": [
+      "10 分鐘",
+      "20 分鐘",
+      "40 分鐘",
+      "60 分鐘"
+    ]
+  },
+  {
+    "id": "19",
+    "type": "elapsed",
+    "prompt": "小安 6 時 30 分吃早餐，半小時後吃完。是幾時？",
+    "options": [
+      "6 時 45 分",
+      "7 時",
+      "7 時 30 分",
+      "8 時"
+    ]
+  },
+  {
+    "id": "20",
+    "type": "elapsed",
+    "prompt": "閱讀從 8 時開始，9 時結束，一共幾分鐘？",
+    "options": [
+      "30 分鐘",
+      "45 分鐘",
+      "60 分鐘",
+      "100 分鐘"
+    ]
+  },
+  {
+    "id": "true-false-1",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 1 大格，是走了 5 小時。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-2",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 6 大格，是走了 30 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-3",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "6 時 35 分，時針在 6 和 7 之間，分針指向 6。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-4",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "6 時 35 分，時針在 6 和 7 之間，分針指向 7。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-5",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 1 大格，是 5 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-6",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 2 大格，是 10 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-7",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 3 大格，是 15 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-8",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 4 大格，是 20 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-9",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 5 大格，是 25 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-10",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 6 大格，是 30 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-11",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 7 大格，是 35 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-12",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 8 大格，是 40 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-13",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 1 小格，是 5 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-14",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 2 小格，是 10 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-15",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 3 小格，是 15 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-16",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 4 小格，是 20 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-17",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 5 小格，是 25 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-18",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 6 小格，是 30 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-19",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 7 小格，是 35 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "true-false-20",
+    "category": "true-false",
+    "type": "true-false",
+    "prompt": "分針走 8 小格，是 40 分鐘。",
+    "options": [
+      "○ 對",
+      "× 錯"
+    ]
+  },
+  {
+    "id": "clock-fill-1",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 8,
+      "minute": 55
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-2",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 4,
+      "minute": 15
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-3",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 7,
+      "minute": 55
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-4",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 1,
+      "minute": 55
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-5",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 6,
+      "minute": 15
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-6",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 6,
+      "minute": 35
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-7",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 12,
+      "minute": 0
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-8",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 12,
+      "minute": 5
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-9",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 11,
+      "minute": 45
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-10",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 3,
+      "minute": 30
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-11",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 9,
+      "minute": 10
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-12",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 2,
+      "minute": 25
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-13",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 5,
+      "minute": 40
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-14",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 10,
+      "minute": 50
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-15",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 1,
+      "minute": 20
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-16",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 7,
+      "minute": 0
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-17",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 4,
+      "minute": 45
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-18",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 8,
+      "minute": 7
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-19",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 11,
+      "minute": 58
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "clock-fill-20",
+    "category": "clock-fill",
+    "type": "clock-fill",
+    "prompt": "看一看鐘面，填入幾時幾分。",
+    "clock": {
+      "hour": 2,
+      "minute": 2
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "hand-concepts-1",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 5 分，分針指向哪個數字？",
+    "options": [
+      "1",
+      "2",
+      "7"
+    ]
+  },
+  {
+    "id": "hand-concepts-2",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 10 分，分針指向哪個數字？",
+    "options": [
+      "2",
+      "3",
+      "8"
+    ]
+  },
+  {
+    "id": "hand-concepts-3",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 15 分，分針指向哪個數字？",
+    "options": [
+      "3",
+      "4",
+      "9"
+    ]
+  },
+  {
+    "id": "hand-concepts-4",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 20 分，分針指向哪個數字？",
+    "options": [
+      "4",
+      "5",
+      "10"
+    ]
+  },
+  {
+    "id": "hand-concepts-5",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 25 分，分針指向哪個數字？",
+    "options": [
+      "5",
+      "6",
+      "11"
+    ]
+  },
+  {
+    "id": "hand-concepts-6",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 30 分，分針指向哪個數字？",
+    "options": [
+      "6",
+      "7",
+      "12"
+    ]
+  },
+  {
+    "id": "hand-concepts-7",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 35 分，分針指向哪個數字？",
+    "options": [
+      "7",
+      "8",
+      "1"
+    ]
+  },
+  {
+    "id": "hand-concepts-8",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 40 分，分針指向哪個數字？",
+    "options": [
+      "8",
+      "9",
+      "2"
+    ]
+  },
+  {
+    "id": "hand-concepts-9",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 45 分，分針指向哪個數字？",
+    "options": [
+      "9",
+      "10",
+      "3"
+    ]
+  },
+  {
+    "id": "hand-concepts-10",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 50 分，分針指向哪個數字？",
+    "options": [
+      "10",
+      "11",
+      "4"
+    ]
+  },
+  {
+    "id": "hand-concepts-11",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 55 分，分針指向哪個數字？",
+    "options": [
+      "11",
+      "12",
+      "5"
+    ]
+  },
+  {
+    "id": "hand-concepts-12",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "4 時 0 分，分針指向哪個數字？",
+    "options": [
+      "12",
+      "1",
+      "6"
+    ]
+  },
+  {
+    "id": "hand-concepts-13",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "6 時 35 分，短短的時針在哪裡？",
+    "options": [
+      "6 和 7 之間",
+      "正好指向 6",
+      "正好指向 7"
+    ]
+  },
+  {
+    "id": "hand-concepts-14",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "2 時 35 分，短短的時針在哪裡？",
+    "options": [
+      "2 和 3 之間",
+      "正好指向 2",
+      "正好指向 3"
+    ]
+  },
+  {
+    "id": "hand-concepts-15",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "6 時 45 分，短短的時針在哪裡？",
+    "options": [
+      "6 和 7 之間",
+      "正好指向 6",
+      "正好指向 7"
+    ]
+  },
+  {
+    "id": "hand-concepts-16",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "1 時 15 分，短短的時針在哪裡？",
+    "options": [
+      "1 和 2 之間",
+      "正好指向 1",
+      "正好指向 2"
+    ]
+  },
+  {
+    "id": "hand-concepts-17",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "選出「快到 5 時」的鐘面。",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "optionClocks": [
+      {
+        "hour": 4,
+        "minute": 55
+      },
+      {
+        "hour": 5,
+        "minute": 0
+      },
+      {
+        "hour": 5,
+        "minute": 5
+      }
+    ]
+  },
+  {
+    "id": "hand-concepts-18",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "選出「剛超過 3 時」的鐘面。",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "optionClocks": [
+      {
+        "hour": 2,
+        "minute": 55
+      },
+      {
+        "hour": 3,
+        "minute": 0
+      },
+      {
+        "hour": 3,
+        "minute": 5
+      }
+    ]
+  },
+  {
+    "id": "hand-concepts-19",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "選出「快到 8 時」的鐘面。",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "optionClocks": [
+      {
+        "hour": 7,
+        "minute": 55
+      },
+      {
+        "hour": 8,
+        "minute": 0
+      },
+      {
+        "hour": 8,
+        "minute": 5
+      }
+    ]
+  },
+  {
+    "id": "hand-concepts-20",
+    "category": "hand-concepts",
+    "type": "hand-concepts",
+    "prompt": "選出「剛超過 10 時」的鐘面。",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "optionClocks": [
+      {
+        "hour": 9,
+        "minute": 55
+      },
+      {
+        "hour": 10,
+        "minute": 0
+      },
+      {
+        "hour": 10,
+        "minute": 5
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-1",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 3 時 00 分開始，到同一天下午 7 時 00 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 900,
+      "end": 1140,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 3,
+        "minute": 0
+      },
+      {
+        "hour": 7,
+        "minute": 0
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-2",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 3 時 30 分開始，到同一天下午 4 時 30 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 930,
+      "end": 990,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 3,
+        "minute": 30
+      },
+      {
+        "hour": 4,
+        "minute": 30
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-3",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 6 時 45 分開始，到同一天上午 11 時 45 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 405,
+      "end": 705,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 6,
+        "minute": 45
+      },
+      {
+        "hour": 11,
+        "minute": 45
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-4",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 7 時 55 分開始練習，經過 3 小時 0 分鐘。結束時間是同一天下午幾時幾分？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 1195,
+      "end": 1375,
+      "kind": "end"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-5",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "同一天上午 8 時 30 分到達，路程花 0 小時 30 分鐘。當天上午幾時幾分出發？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 480,
+      "end": 510,
+      "kind": "start"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-6",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 11 時 30 分開始，到同一天下午 12 時 30 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 690,
+      "end": 750,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 11,
+        "minute": 30
+      },
+      {
+        "hour": 12,
+        "minute": 30
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-7",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 11 時 50 分開始練習，經過 1 小時 0 分鐘。結束時間是同一天下午幾時幾分？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 710,
+      "end": 770,
+      "kind": "end"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-8",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 11 時 40 分開始練習，經過 0 小時 40 分鐘。結束時間是隔天上午幾時幾分？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 1420,
+      "end": 1460,
+      "kind": "end"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-9",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 11 時 00 分開始，到隔天上午 12 時 30 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 1380,
+      "end": 1470,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 11,
+        "minute": 0
+      },
+      {
+        "hour": 12,
+        "minute": 30
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-10",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "同一天下午 12 時 30 分到達，路程花 0 小時 30 分鐘。當天下午幾時幾分出發？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 720,
+      "end": 750,
+      "kind": "start"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-11",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 7 時 45 分開始，到同一天上午 8 時 45 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 465,
+      "end": 525,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 7,
+        "minute": 45
+      },
+      {
+        "hour": 8,
+        "minute": 45
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-12",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 9 時 10 分開始，到同一天上午 10 時 35 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 550,
+      "end": 635,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 9,
+        "minute": 10
+      },
+      {
+        "hour": 10,
+        "minute": 35
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-13",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 12 時 55 分開始練習，經過 0 小時 55 分鐘。結束時間是同一天下午幾時幾分？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 775,
+      "end": 830,
+      "kind": "end"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-14",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "同一天下午 6 時 10 分到達，路程花 1 小時 30 分鐘。當天下午幾時幾分出發？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 1000,
+      "end": 1090,
+      "kind": "start"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-15",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從上午 10 時 45 分開始，到同一天下午 12 時 15 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 645,
+      "end": 735,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 10,
+        "minute": 45
+      },
+      {
+        "hour": 12,
+        "minute": 15
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-16",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "同一天上午 6 時 30 分到達，路程花 0 小時 30 分鐘。當天上午幾時幾分出發？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 360,
+      "end": 390,
+      "kind": "start"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-17",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 2 時 10 分開始，到同一天下午 3 時 25 分結束，共經過幾小時幾分鐘？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "小時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分鐘",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 850,
+      "end": 925,
+      "kind": "elapsed"
+    },
+    "clocks": [
+      {
+        "hour": 2,
+        "minute": 10
+      },
+      {
+        "hour": 3,
+        "minute": 25
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-18",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "從下午 5 時 45 分開始練習，經過 2 小時 0 分鐘。結束時間是同一天下午幾時幾分？",
+    "fields": [
+      {
+        "key": "0",
+        "label": "時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "分",
+        "min": 0,
+        "max": 59
+      }
+    ],
+    "arithmetic": {
+      "start": 1065,
+      "end": 1185,
+      "kind": "end"
+    },
+    "clocks": []
+  },
+  {
+    "id": "elapsed-life-19",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "看鐘面，分針先走 2 小格，再走 5 小格。分別是幾時幾分？",
+    "clock": {
+      "hour": 6,
+      "minute": 43
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "先走後：時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "先走後：分",
+        "min": 0,
+        "max": 59
+      },
+      {
+        "key": "2",
+        "label": "再走後：時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "3",
+        "label": "再走後：分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  },
+  {
+    "id": "elapsed-life-20",
+    "category": "elapsed-life",
+    "type": "elapsed-life",
+    "prompt": "看鐘面，分針先走 2 小格，再走 5 小格。分別是幾時幾分？",
+    "clock": {
+      "hour": 11,
+      "minute": 58
+    },
+    "fields": [
+      {
+        "key": "0",
+        "label": "先走後：時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "1",
+        "label": "先走後：分",
+        "min": 0,
+        "max": 59
+      },
+      {
+        "key": "2",
+        "label": "再走後：時",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "key": "3",
+        "label": "再走後：分",
+        "min": 0,
+        "max": 59
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+Verification: /opt/data/profiles/ta/workspace/math_class_2
+
+npm test: 6 tests, 6 pass, 0 fail (370.83583ms).
+Includes 300 generated weight vectors and all 100 question/answer records.
+
+npm run build: vite v8.4.2, 15 modules transformed, built in 662ms.
+dist/index.html 0.55 kB (gzip 0.43 kB)
+dist/assets/index-Bqg4PWWr.css 9.42 kB (gzip 2.85 kB)
+dist/assets/index-1_LZ-1-q.js 113.41 kB (gzip 36.21 kB)
+
+npx playwright test --workers=1: 9 passed (27.1s).
+Browsers exercised actual production preview at http://127.0.0.1:4173.
+Sizes: 768x1024, 1024x768, 600x800, 375x812.
+
+Additional screenshot capture: artifacts/clock-fill-tablet.png.
+Live preview title: 時與分小探險｜時間小學堂
+Live numeric input count for clock-fill question: 2.
+
+Environment repair: copied node_modules/.bin Windows-style nonexecutable wrappers caused npm build permission denied and npx to resolve a different Playwright copy. Replaced local vite/playwright wrappers with executable symlinks to installed package CLIs. npm test/build and npx playwright test then ran successfully. No dependency version changes.
+
+Repository note: this standalone app directory has no .git and none of the parent monorepo's DEVELOPMENT.md / ARCHITECTURE.md files. No commits created.

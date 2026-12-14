@@ -1,0 +1,30 @@
+/* Deliberately use grid, not unsupported ruby-position: inter-character. */
+.zh-text{display:inline!important;min-width:0;letter-spacing:normal;color:inherit}
+.zh-text .zh-char{display:inline-grid;grid-template-columns:1em max(18px,.8em);align-items:center;vertical-align:middle;white-space:nowrap;line-height:1;letter-spacing:normal;margin:0 .03em .12em 0;text-indent:0}
+.zh-text .zh-base{display:block!important;font:inherit;color:inherit;margin:0;padding:0;line-height:1;width:1em}
+.zh-text rt{display:block;position:relative;font-family:'Noto Sans TC',system-ui,sans-serif;font-size:max(.36em,9px);font-weight:500;line-height:1.05;text-align:center;width:2em;min-height:3.5em;padding:.5em .6em 0 0;color:inherit;letter-spacing:0}
+.zh-text .zh-symbols{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;width:1em;min-height:3em;margin:0;padding:0;color:inherit}
+.zh-text .zh-symbol{display:block!important;width:1em;height:1em;line-height:1;margin:0;padding:0;color:inherit}
+.zh-text .zh-tone{display:block!important;position:absolute;right:0;top:50%;width:1em;height:1em;line-height:1;margin:0;padding:0;color:inherit;transform:translateY(-20%)}
+.zh-text .zh-neutral .zh-tone{top:0;left:0;right:auto;transform:none;height:.5em;line-height:.5}
+.zh-symbol::before,.zh-tone::before{content:attr(data-symbol)}
+/* Reading space is real layout space: wrapping keeps each Han + reading intact. */
+header{height:auto;min-height:96px;gap:16px;flex-wrap:wrap;padding:18px 0}
+.brand{flex-shrink:0}.brand-icon{flex-shrink:0}.grade{font-size:14px}
+.eyebrow,.intro .eyebrow{font-size:14px}
+.intro p:last-child,.paper-summary,.journey>p:not(.eyebrow),.journey .aside-note,.tip h3,.tip p,footer,.legend,.clock-wrap p,.story-art p{font-size:14px!important}
+h1,h2,h3,p,button,label,legend{line-height:1.9}
+.category-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.category-toggle input{flex-shrink:0}.category-toggle{min-height:64px}
+.card-top{gap:12px;flex-wrap:wrap}.tag{font-size:14px}.question-count{white-space:nowrap}
+.clock-wrap p{white-space:normal;line-height:2}
+fieldset{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.option>span{pointer-events:none}
+.option>span:nth-of-type(2){min-width:0;overflow-wrap:anywhere}
+.legend>span{flex-wrap:nowrap}.legend{gap:12px;flex-wrap:wrap}
+.paging{flex-wrap:wrap}.paging>span{display:none}
+.result>div:first-child{min-width:0;flex:1}.result{flex-wrap:wrap}
+.score>.zh-text,.score .zh-text span{margin:0}
+.dialog-actions{flex-wrap:wrap}.dialog-actions button{min-width:120px}
+@media(max-width:1100px){.workspace{grid-template-columns:1fr}.journey nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){fieldset{grid-template-columns:1fr}.intro-art{display:none}.paper-setup{padding:18px}.brand{font-size:18px}.grade{font-size:14px}.journey nav{grid-template-columns:repeat(4,minmax(0,1fr))}.dialog-actions{flex-direction:column}dialog{padding:22px}.result>div:first-child{flex-basis:100%}}

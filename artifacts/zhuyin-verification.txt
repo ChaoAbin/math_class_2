@@ -1,0 +1,54 @@
+
+> time-explorer@1.0.0 test
+> node --test tests/*.test.js
+
+✔ 20 age-appropriate questions have separate valid answers (5.570697ms)
+✔ bank preserves original twenty and adds twenty per worksheet category (4.377481ms)
+✔ paper sampling gives twenty unique proportional questions over many weights (64.436406ms)
+✔ numeric grading requires every field, accepts zero and rejects invalid input (0.764232ms)
+✔ all content has separate explanations and correct clock or absolute-minute arithmetic (3.660492ms)
+✔ largest remainder quotas deterministically break ties and exclude zeros (0.977298ms)
+✔ every Han character in UI source and all 100 questions, options, units and explanations has a reading (35.452436ms)
+✔ deterministic pronunciation tokens preserve text and contextual Taiwan readings (2.133773ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.25034
+
+> time-explorer@1.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.42 kB
+dist/assets/index-BKSeQASL.css   12.22 kB │ gzip:  3.45 kB
+dist/assets/index-fpi0lJpe.js   119.52 kB │ gzip: 38.54 kB
+
+✓ built in 342ms
+
+Running 15 tests using 1 worker
+
+  ✓   1 tests/flow.spec.js:4:1 › category ratios, invalid configuration and progress reset confirmation (2.1s)
+  ✓   2 tests/flow.spec.js:12:1 › numeric multi-field grading, missed submission, retry same versus new (5.1s)
+  ✓   3 tests/flow.spec.js:22:1 › original full-score review and keyboard navigation preserved (3.9s)
+  ✓   4 tests/flow.spec.js:27:1 › generated mixed paper reflects exact quotas and keeps unique ids (3.4s)
+  ✓   5 tests/flow.spec.js:32:1 › elapsed multi-step fields and visual clock choices are usable without answer labels (2.6s)
+  ✓   6 tests/flow.spec.js:40:64 › layout 768x1024 (2.1s)
+  ✓   7 tests/flow.spec.js:40:64 › layout 1024x768 (1.5s)
+  ✓   8 tests/flow.spec.js:40:64 › layout 600x800 (1.5s)
+  ✓   9 tests/flow.spec.js:40:64 › layout 375x812 (1.3s)
+  ✓  10 tests/zhuyin.spec.js:21:1 › always-on setup annotation, accessible names, correct right-side tones and both dialogs (2.6s)
+  ✓  11 tests/zhuyin.spec.js:33:1 › all 100 prompts, options, units and explanations render annotations and retain scoring (2.0m)
+  ✓  12 tests/zhuyin.spec.js:51:39 › annotated layout, review, dialogs and targets 375 (3.0s)
+  ✓  13 tests/zhuyin.spec.js:51:39 › annotated layout, review, dialogs and targets 600 (2.6s)
+  ✓  14 tests/zhuyin.spec.js:51:39 › annotated layout, review, dialogs and targets 768 (3.3s)
+  ✓  15 tests/zhuyin.spec.js:51:39 › annotated layout, review, dialogs and targets 1024 (2.8s)
+
+  15 passed (2.6m)
