@@ -41,6 +41,17 @@ test('all content has separate explanations and correct clock or absolute-minute
  const step=q.filter(x=>x.fields?.length===4);assert.equal(step.length,2);
  for(const item of step){const total=item.clock.hour*60+item.clock.minute;assert.deepEqual(a[item.id].answer,{'0':Math.floor((total+2)/60)%12||12,'1':(total+2)%60,'2':Math.floor((total+7)/60)%12||12,'3':(total+7)%60});}
 });
+test('configurable totals allocate exact largest-remainder quotas and sample capacity',()=>{
+ assert.deepEqual(engine.allocate([1,1,1,1,1],7),[2,2,1,1,1]);
+ assert.deepEqual(engine.allocate([1,1,1,1,1],37).reduce((a,b)=>a+b,0),37);
+ const paper=engine.makePaper(q,[1,1,1,1,1],()=>0.5,7);
+ assert.equal(paper.length,7);
+ assert.equal(new Set(paper.map(x=>x.id)).size,7);
+ assert.throws(()=>engine.makePaper(q,[1,1,1,1,1],Math.random,101),/題庫容量/);
+ assert.deepEqual(engine.allocate([1,1,0,0,0],7),[4,3,0,0,0]);
+ assert.throws(()=>engine.allocate([0,0,0,0,0],7));
+ assert.throws(()=>engine.allocate([1,1,1,1,1],0));
+});
 test('largest remainder quotas deterministically break ties and exclude zeros',()=>{
  assert.equal(typeof engine.allocate,'function');
  assert.deepEqual(engine.allocate([1,1,1,1,1]),[4,4,4,4,4]);

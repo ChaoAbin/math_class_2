@@ -3,15 +3,21 @@ import {ref,computed,nextTick} from 'vue';
 import bank from './data/questions.json';
 import ClockFace from './ClockFace.vue';
 import ZhuyinText from './ZhuyinText.js';
-import {categories,allocate,makePaper,complete,isCorrect} from './quiz.js';
+import {categories,allocate,makePaper,complete,isCorrect,questionPoints,scorePoints,formatScore} from './quiz.js';
 const enabled=ref(categories.map(()=>true)),weights=ref(categories.map(()=>1));
+const total=ref(20);
+const started=ref(false),returningToSetup=ref(false);
 const effective=computed(()=>weights.value.map((w,i)=>enabled.value[i]?Number(w):0));
-const quotas=computed(()=>{try{return allocate(effective.value)}catch{return null}});
-const questions=ref(makePaper(bank,effective.value));
+const capacity=computed(()=>effective.value.reduce((sum,w,i)=>sum+(w>0?bank.filter(q=>(q.category||'original')===categories[i][0]).length:0),0));
+const quotas=computed(()=>{try{return allocate(effective.value,Number(total.value))}catch{return null}});
+const validTotal=computed(()=>Number.isInteger(Number(total.value))&&Number(total.value)>=1&&Number(total.value)<=Math.min(100,capacity.value));
+const questions=ref(makePaper(bank,effective.value,Math.random,20));
 const resetDialog=ref(null);
 const applied=computed(()=>categories.map(([id,label])=>`${label} ${questions.value.filter(q=>(q.category||'original')===id).length} 題`).join('・'));
 function newPaper(){if(!quotas.value)return;if(Object.keys(selected.value).length||submitted.value)resetDialog.value.showModal();else generate();}
-function generate(){questions.value=makePaper(bank,effective.value);retry();resetDialog.value?.close();}
+function generate(){if(!quotas.value||!validTotal.value)return;questions.value=makePaper(bank,effective.value,Math.random,Number(total.value));retry();started.value=!returningToSetup.value;returningToSetup.value=false;resetDialog.value?.close();}
+function startQuiz(){if(!quotas.value||!validTotal.value)return;generate();}
+function openSetup(){if(Object.keys(selected.value).length||submitted.value){returningToSetup.value=true;resetDialog.value.showModal();}else{started.value=false;}}
 function setField(key,value){selected.value[q.value.id]={...selected.value[q.value.id],[key]:value};}
 function display(value,item){return item.fields?item.fields.map(f=>`${value?.[f.key]??'＿'} ${f.label}`).join('、'):value||'未作答';}
 function right(item){return isCorrect(item,selected.value[item.id],answers[item.id].answer);}
@@ -20,9 +26,14 @@ const index=ref(0), selected=ref({}), submitted=ref(false), dialog=ref(null), he
 const q=computed(()=>questions.value[index.value]);
 const done=computed(()=>questions.value.filter(item=>complete(item,selected.value[item.id])).length);
 const correct=computed(()=>questions.value.filter(right).length);
+const questionCents=computed(()=>questionPoints(questions.value.length));
+const scoreCents=computed(()=>scorePoints(questions.value.length,questions.value.map(right)));
+const score=computed(()=>formatScore(scoreCents.value));
+const maxScore=computed(()=>formatScore(questionCents.value.reduce((sum,cents)=>sum+cents,0)));
+const currentPoints=computed(()=>formatScore(questionCents.value[index.value]));
 const labels={...Object.fromEntries(categories),reading:'讀懂時鐘',conversion:'時間換一換',elapsed:'時間過了多久'};
 async function go(i){index.value=i;await nextTick();heading.value?.focus();}
-function submit(){if(done.value<20)dialog.value.showModal();else finish();}
+function submit(){if(done.value<questions.value.length)dialog.value.showModal();else finish();}
 async function finish(){dialog.value.close();submitted.value=true;await nextTick();heading.value?.focus();}
 function retry(){selected.value={};submitted.value=false;go(0);}
 </script>
@@ -57,7 +68,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <span>✧</span>
 </div>
 </section>
- <section v-if="submitted" class="result" aria-live="polite">
+ <section v-if="started && submitted" class="result" aria-live="polite">
 <div>
 <p class="eyebrow">
 探險完成！
@@ -66,12 +77,12 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 每一次練習，都有新發現。
 </h2>
 <p>
-{{ '答對 ' + (correct) + ' / 20 題，往下看看解說，一起學會吧！' }}
+{{ '答對 ' + (correct) + ' / ' + questions.length + ' 題，得分 ' + score + ' / ' + maxScore + ' 分，往下看看解說，一起學會吧！' }}
 </p>
 </div>
 <div class="score">
 <strong>
-{{ correct*5 }}
+{{ score }}
 </strong>
 <span>
 分
@@ -81,13 +92,16 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 重做這份試卷
 </button>
 </section>
- <section class="paper-setup" aria-labelledby="setup-title">
+ <section v-if="!started" class="paper-setup" aria-labelledby="setup-title">
 <h2 id="setup-title">
 我的出題配方
 </h2>
 <p>
-每類題庫 20 題・共 100 題。勾選題型、調整比例，每份固定 20 題；餘數相同依上到下優先分配。
+每類題庫 20 題・共 100 題。設定總題數、勾選題型與比例；餘數相同依上到下優先分配。
 </p>
+<label class="total-control">總題數
+<input type="number" min="1" max="100" step="1" v-model="total" aria-label="總題數" data-testid="total-count">
+</label>
 <div class="category-grid">
 <div v-for="([id,label],i) in categories" :key="id" class="category-row">
 <label class="category-toggle">
@@ -104,16 +118,19 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 </div>
 </div>
 <p v-if="!quotas" role="alert">
-請至少啟用一個有效的正數比例。
+請至少啟用一個有效的正數比例，且總題數必須介於 1 到 100。
 </p>
-<button class="primary" :disabled="!quotas" @click="newPaper">
-產生新試卷
+<p v-else-if="!validTotal" role="alert">
+目前可出 {{ capacity }} 題，請調整題數。
+</p>
+<button class="primary" :disabled="!quotas||!validTotal" @click="startQuiz">
+開始答題
 </button>
 <p class="paper-summary">
-{{ '目前試卷：' + (applied) + '。比例調整後，按產生才會套用。' }}
+{{ '目前試卷：' + (applied) + '。設定會在開始答題時套用。' }}
 </p>
 </section>
-<div class="workspace">
+<div v-if="started" class="workspace">
  <main class="question-card" :data-question-id="q.id">
  <div class="card-top">
 <span class="tag">
@@ -121,8 +138,9 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 </span>
 <span class="question-count">
 {{ '第 ' + (index+1) + ' 題 ' }}
-<span>/ 20</span>
+<span>/ {{ questions.length }}</span>
 </span>
+<span class="question-points">本題 {{ currentPoints }} 分</span>
 </div>
  <h2 ref="heading" tabindex="-1">
 <ZhuyinText :text="(q.prompt)" />
@@ -202,7 +220,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <span>
 慢慢來，你可以的
 </span>
-<button @click="go(index+1)" :disabled="index===19">
+<button @click="go(index+1)" :disabled="index===questions.length-1">
 下一題 →
 </button>
 </div>
@@ -216,10 +234,10 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 {{ submitted?'完成啦，真棒！':'一小步，一大進步' }}
 </h2>
 <p aria-live="polite">
-{{ '已完成 ' + (done) + ' / 20' }}
+{{ '已完成 ' + (done) + ' / ' + questions.length }}
 </p>
-<progress :value="done" max="20">
-{{ done + ' / 20' }}
+<progress :value="done" :max="questions.length">
+{{ done + ' / ' + questions.length }}
 </progress>
 <div class="legend">
 <span>
@@ -251,6 +269,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <p class="aside-note">
 不確定也沒關係，可以回來再想想。
 </p>
+<button class="secondary" @click="openSetup">回到前置設定</button>
 </section>
 <section class="tip">
 <span aria-hidden="true">✦</span>
@@ -271,7 +290,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 </footer>
  <dialog ref="dialog" aria-labelledby="dialog-title" @click="e=>{if(e.target===dialog)dialog.close()}">
 <h2 id="dialog-title">
-{{ '還有 ' + (20-done) + ' 題等你探索' }}
+{{ '還有 ' + (questions.length-done) + ' 題等你探索' }}
 </h2>
 <p>
 要回去完成，還是現在交卷？
@@ -292,7 +311,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 要產生新試卷嗎？
 </h2>
 <p>
-這會清除目前的作答與成績，隨機產生新的 20 題。
+這會清除目前的作答與成績，依目前設定隨機產生新試卷。
 </p>
 <div class="dialog-actions">
 <button autofocus @click="resetDialog.close()">
