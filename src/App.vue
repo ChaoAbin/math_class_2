@@ -1,6 +1,31 @@
 <script setup>
-import {ref,computed,nextTick} from 'vue';
-import bank from './data/questions.json';
+import {ref,computed,nextTick,defineAsyncComponent} from 'vue';
+const QuestEffects=defineAsyncComponent(()=>import('./QuestEffects.vue'));
+import defaultBank from './data/questions.json';
+import defaultAnswers from './data/answers.json';
+import {parseQuestionTemplate} from './questionTemplate.js';
+import {annotate} from './zhuyin.js';
+const bank=ref(defaultBank), answers=ref(defaultAnswers), uploadError=ref(''), imported=ref(false);
+const annotated=computed(()=>{try{annotate(q.value.prompt);return true;}catch{return false;}});
+function downloadTemplate(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,questions:defaultBank,answers:defaultAnswers},null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='question-template.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function uploadTemplate(event){
+  const input=event.target,file=input.files[0];input.value='';
+  if(!file)return;
+  try{
+    if(file.size>2*1024*1024)throw new Error('檔案不得超過 2 MB。');
+    const data=parseQuestionTemplate(await file.text());
+    if(!started.value)useBank(data.questions,data.answers,true);
+  }catch(error){uploadError.value=error instanceof SyntaxError?'無法讀取 JSON 格式。':error.message;}
+}
+function useBank(items,solutions,custom=false){
+  bank.value=items;answers.value=solutions;imported.value=custom;uploadError.value='';
+  enabled.value=categories.map(([id])=>items.some(q=>(q.category||'original')===id));
+  weights.value=categories.map(()=>1);total.value=Math.min(20,items.length);
+}
 import ClockFace from './ClockFace.vue';
 import ZhuyinText from './ZhuyinText.js';
 import {categories,allocate,makePaper,complete,isCorrect,questionPoints,scorePoints,formatScore} from './quiz.js';
@@ -8,20 +33,50 @@ const enabled=ref(categories.map(()=>true)),weights=ref(categories.map(()=>1));
 const total=ref(20);
 const started=ref(false),returningToSetup=ref(false);
 const effective=computed(()=>weights.value.map((w,i)=>enabled.value[i]?Number(w):0));
-const capacity=computed(()=>effective.value.reduce((sum,w,i)=>sum+(w>0?bank.filter(q=>(q.category||'original')===categories[i][0]).length:0),0));
+const capacity=computed(()=>effective.value.reduce((sum,w,i)=>sum+(w>0?bank.value.filter(q=>(q.category||'original')===categories[i][0]).length:0),0));
 const quotas=computed(()=>{try{return allocate(effective.value,Number(total.value))}catch{return null}});
-const validTotal=computed(()=>Number.isInteger(Number(total.value))&&Number(total.value)>=1&&Number(total.value)<=Math.min(100,capacity.value));
-const questions=ref(makePaper(bank,effective.value,Math.random,20));
+const fitsBank=counts=>counts?.every((count,i)=>count<=bank.value.filter(q=>(q.category||'original')===categories[i][0]).length)??false;
+const validTotal=computed(()=>fitsBank(quotas.value));
+const questions=ref(makePaper(bank.value,effective.value,Math.random,20));
 const resetDialog=ref(null);
+const perStage=5, stages=5, passScore=80;
+const challenge=ref(false), questPaper=ref([]), stage=ref(1), earned=ref(0), claimed=ref(0), rewardHeading=ref(null);
+const rewardVisible=computed(()=>challenge.value&&earned.value===stage.value);
+const stageQuestions=computed(()=>questPaper.value.slice((stage.value-1)*perStage,stage.value*perStage));
+const challengeQuota=computed(()=>{
+  try{return fitsBank(allocate(effective.value,perStage*stages));}
+  catch{return false;}
+});
+function startChallenge(){
+  if(!challengeQuota.value)return;
+  questPaper.value=makePaper(bank.value,effective.value,Math.random,perStage*stages);
+  challenge.value=true;stage.value=1;earned.value=0;claimed.value=0;
+  questions.value=stageQuestions.value;started.value=true;retry();
+}
+function checkStage(){
+  if(!challenge.value||submitted.value||rewardVisible.value||done.value!==questions.value.length)return;
+  submitted.value=true;
+  if(scoreCents.value>=passScore*100){
+    earned.value=stage.value;
+    nextTick(()=>rewardHeading.value?.focus());
+  }else go(questions.value.findIndex(item=>!right(item)));
+}
+function retryRound(){retry();}
+function nextStage(){
+  if(claimed.value!==stage.value||stage.value>=stages)return;
+  stage.value++;questions.value=stageQuestions.value;retry();
+}
+function leaveChallenge(){
+  challenge.value=false;started.value=false;returningToSetup.value=false;retry();resetDialog.value.close();
+}
 const applied=computed(()=>categories.map(([id,label])=>`${label} ${questions.value.filter(q=>(q.category||'original')===id).length} 題`).join('・'));
 function newPaper(){if(!quotas.value)return;if(Object.keys(selected.value).length||submitted.value)resetDialog.value.showModal();else generate();}
-function generate(){if(!quotas.value||!validTotal.value)return;questions.value=makePaper(bank,effective.value,Math.random,Number(total.value));retry();started.value=!returningToSetup.value;returningToSetup.value=false;resetDialog.value?.close();}
+function generate(){if(!quotas.value||!validTotal.value)return;questions.value=makePaper(bank.value,effective.value,Math.random,Number(total.value));retry();started.value=!returningToSetup.value;returningToSetup.value=false;resetDialog.value?.close();}
 function startQuiz(){if(!quotas.value||!validTotal.value)return;generate();}
-function openSetup(){if(Object.keys(selected.value).length||submitted.value){returningToSetup.value=true;resetDialog.value.showModal();}else{started.value=false;}}
+function openSetup(){if(challenge.value||Object.keys(selected.value).length||submitted.value){returningToSetup.value=true;resetDialog.value.showModal();}else{started.value=false;}}
 function setField(key,value){selected.value[q.value.id]={...selected.value[q.value.id],[key]:value};}
 function display(value,item){return item.fields?item.fields.map(f=>`${value?.[f.key]??'＿'} ${f.label}`).join('、'):value||'未作答';}
-function right(item){return isCorrect(item,selected.value[item.id],answers[item.id].answer);}
-import answers from './data/answers.json';
+function right(item){return isCorrect(item,selected.value[item.id],answers.value[item.id].answer);}
 const index=ref(0), selected=ref({}), submitted=ref(false), dialog=ref(null), heading=ref(null);
 const q=computed(()=>questions.value[index.value]);
 const done=computed(()=>questions.value.filter(item=>complete(item,selected.value[item.id])).length);
@@ -68,7 +123,7 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <span>✧</span>
 </div>
 </section>
- <section v-if="started && submitted" class="result" aria-live="polite">
+ <section v-if="started && submitted && !challenge" class="result" aria-live="polite">
 <div>
 <p class="eyebrow">
 探險完成！
@@ -91,6 +146,17 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <button class="primary" @click="retry">
 重做這份試卷
 </button>
+</section>
+ <section v-if="!started" class="paper-setup">
+<h2>聖誕寶箱闖關</h2>
+<p>五關各五題，每輪滿 80 分就能領取一把鑰匙。集滿五把才能打開寶箱！</p>
+</section>
+<section v-if="challenge" v-show="rewardVisible" aria-labelledby="stage-reward-title">
+<h2 id="stage-reward-title" ref="rewardHeading" tabindex="-1">第 {{ stage }} 關通過！</h2>
+<p>本輪 {{ score }} 分</p>
+<QuestEffects embedded :earned="earned" @claimed="claimed=$event" />
+<button v-if="stage<stages" class="primary" style="margin-right: 10px;" :disabled="claimed!==stage" @click="nextStage">前往下一關</button>
+<button class="secondary" @click="openSetup">回到前置設定</button>
 </section>
  <section v-if="!started" class="paper-setup" aria-labelledby="setup-title">
 <h2 id="setup-title">
@@ -121,16 +187,25 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 請至少啟用一個有效的正數比例，且總題數必須介於 1 到 100。
 </p>
 <p v-else-if="!validTotal" role="alert">
-目前可出 {{ capacity }} 題，請調整題數。
+目前題型合計 {{ capacity }} 題，請調整題數或比例。
 </p>
-<button class="primary" :disabled="!quotas||!validTotal" @click="startQuiz">
+<div>
+<button class="secondary" style="margin-right: 10px; margin-bottom: 10px;" @click="downloadTemplate">下載題目範本 JSON</button>
+<label>上傳題目範本 JSON <input type="file" accept=".json,application/json" @change="uploadTemplate"></label>
+<button v-if="imported" class="secondary" @click="useBank(defaultBank,defaultAnswers)">恢復內建題庫</button>
+<p v-if="uploadError" role="alert">{{ uploadError }}</p>
+<p v-else-if="imported" role="status">已載入 {{ bank.length }} 題自訂題目</p>
+</div>
+<p v-if="!challengeQuota" role="alert">聖誕闖關需要依目前比例抽出 25 題，請調整題型或比例。</p>
+<button class="primary" style="margin-right: 10px;" :disabled="!challengeQuota" @click="startChallenge">開始聖誕闖關</button>
+<button class="secondary" :disabled="!quotas||!validTotal" @click="startQuiz">
 開始答題
 </button>
 <p class="paper-summary">
-{{ '目前試卷：' + (applied) + '。設定會在開始答題時套用。' }}
+{{ '目前試卷：' + (applied) + '。題數只用於一般練習；聖誕闖關固定 25 題。' }}
 </p>
 </section>
-<div v-if="started" class="workspace">
+<div v-if="started && !rewardVisible" class="workspace">
  <main class="question-card" :data-question-id="q.id">
  <div class="card-top">
 <span class="tag">
@@ -140,10 +215,12 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 {{ '第 ' + (index+1) + ' 題 ' }}
 <span>/ {{ questions.length }}</span>
 </span>
-<span class="question-points">本題 {{ currentPoints }} 分</span>
+<span v-if="challenge" class="question-points">第 {{ stage }} / {{ stages }} 關 · 鑰匙 {{ claimed }} / {{ stages }}</span>
+<span v-else class="question-points">本題 {{ currentPoints }} 分</span>
 </div>
  <h2 ref="heading" tabindex="-1">
-<ZhuyinText :text="(q.prompt)" />
+<ZhuyinText v-if="annotated" :text="q.prompt" />
+<span v-else>{{ q.prompt }}</span>
 </h2>
  <div v-if="q.clock" class="clock-wrap">
 <ClockFace :clock="q.clock" />
@@ -259,7 +336,14 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 </span>
 </button>
 </nav>
-<button v-if="!submitted" class="primary submit" @click="submit">
+<template v-if="challenge">
+<button v-if="!submitted" class="primary submit" :disabled="done!==questions.length" @click="checkStage">檢查本關答案</button>
+<template v-else>
+<p role="status">本輪 {{ score }} 分，滿 {{ passScore }} 分才能領取鑰匙。看看解說，再試一次！</p>
+<button class="primary submit" @click="retryRound">重新挑戰本關</button>
+</template>
+</template>
+<button v-else-if="!submitted" class="primary submit" @click="submit">
 完成作答 
 <span aria-hidden="true">↗</span>
 </button>
@@ -308,17 +392,17 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 </dialog>
 <dialog ref="resetDialog" aria-labelledby="reset-title">
 <h2 id="reset-title">
-要產生新試卷嗎？
+{{ challenge?'要離開闖關嗎？':'要產生新試卷嗎？' }}
 </h2>
 <p>
-這會清除目前的作答與成績，依目前設定隨機產生新試卷。
+{{ challenge?'離開後會清除本次闖關進度與鑰匙。':'這會清除目前的作答與成績，依目前設定隨機產生新試卷。' }}
 </p>
 <div class="dialog-actions">
 <button autofocus @click="resetDialog.close()">
-保留目前試卷
+{{ challenge?'繼續闖關':'保留目前試卷' }}
 </button>
-<button class="primary" @click="generate">
-確認重新產生
+<button class="primary" @click="challenge?leaveChallenge():generate()">
+{{ challenge?'確認離開闖關':'確認重新產生' }}
 </button>
 </div>
 </dialog>
