@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 test('downloads editable JSON, imports it, and keeps it after an invalid upload',async({page})=>{
- await page.goto('/');
+ await page.goto('/?unit=time');
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:'下載題目範本 JSON'}).click();
  const file=await download;
@@ -22,4 +22,14 @@ test('downloads editable JSON, imports it, and keeps it after an invalid upload'
   await document.fonts.ready;
   return [...document.fonts].some(font=>font.family==='BpmfIansui'&&font.status==='loaded');
  })).toBe(true);
+ const card=page.locator('main');
+ const id=await card.getAttribute('data-question-id');
+ const fields=card.locator('[data-field]');
+ if(await fields.count())await fields.first().fill('1');
+ else await card.getByRole('radio').first().check();
+ await page.reload();
+ await expect(card).toHaveAttribute('data-question-id',id);
+ await expect(page.getByRole('heading',{name:'猩猩自訂題目'})).toBeVisible();
+ if(await fields.count())await expect(fields.first()).toHaveValue('1');
+ else await expect(card.getByRole('radio').first()).toBeChecked();
 });

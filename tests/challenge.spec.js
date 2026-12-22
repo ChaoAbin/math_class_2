@@ -3,7 +3,9 @@ import answers from '../src/data/answers.json' with {type:'json'};
 
 test('five real stages grant five keys and unlock the chest, including a retry',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/');
+  await page.goto('/?unit=time');
+  await page.getByTestId('total-count').fill('25');
+  await page.getByTestId('weight-original').fill('2');
   await page.getByRole('button',{name:'開始聖誕闖關'}).click();
   const ids=new Set();
   async function answer(correct=true){
@@ -51,6 +53,10 @@ test('five real stages grant five keys and unlock the chest, including a retry',
     }
   }
   expect(ids.size).toBe(25);
+  expect([...ids].filter(id=>/^\d+$/.test(id))).toHaveLength(9);
+  for(const id of ['true-false','clock-fill','hand-concepts','elapsed-life'])expect([...ids].filter(q=>q.startsWith(id))).toHaveLength(4);
   await page.getByRole('button',{name:'打開寶箱'}).click();
+  await expect(page.getByText('時間小達人',{exact:true})).toBeVisible();
+  await page.reload();
   await expect(page.getByText('時間小達人',{exact:true})).toBeVisible();
 });

@@ -1,0 +1,72 @@
+import {test,expect} from '@playwright/test';
+
+test('首頁可進入時與分並返回',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('link',{name:/時與分/}).click();
+  await expect(page.getByRole('heading',{name:'我的出題配方'})).toBeVisible();
+  await page.getByRole('link',{name:'返回首頁'}).click();
+  await expect(page.getByRole('heading',{name:'選擇測驗單元'})).toBeVisible();
+});
+
+for(const width of [375,768,1024])test(`乘法示範可作答、批改和重做（${width}px）`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto('/');
+  await page.getByRole('link',{name:/1～9 的乘法/}).click();
+  await expect(page.getByRole('spinbutton')).toHaveCount(0);
+  await page.getByRole('button',{name:'開始乘法試作'}).click();
+  const drafts=page.locator('canvas');
+  await expect(drafts).toHaveCount(5);
+  const draft=drafts.last();
+  const area=page.getByRole('group',{name:/第 5 題算式草稿/});
+  const ink=canvas=>canvas.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some((value,i)=>i%4===3&&value>0));
+  async function stroke(){
+    await draft.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await draft.hover({position:{x:30,y:40}});
+    const {x,y}=await draft.boundingBox();
+    await page.mouse.down();
+    await page.mouse.move(x+100,y+40,{steps:8});
+    await page.mouse.up();
+  }
+  const penCursor=area.getByTestId('pen-cursor');
+  const eraserCursor=area.getByTestId('eraser-cursor');
+  const range=area.getByTestId('eraser-range');
+  await draft.hover({position:{x:60,y:40}});
+  await expect(penCursor).toBeVisible();
+  await expect(range).toBeHidden();
+  await stroke();
+  expect(await ink(draft)).toBe(true);
+  expect(await ink(drafts.first())).toBe(false);
+  await area.getByRole('button',{name:'橡皮擦'}).click();
+  await draft.hover({position:{x:60,y:40}});
+  await expect(eraserCursor).toBeVisible();
+  await expect(penCursor).toBeHidden();
+  const ring=await range.boundingBox();
+  const board=await draft.boundingBox();
+  expect(ring.width).toBe(26);
+  expect(ring.height).toBe(26);
+  expect(Math.abs(ring.x+13-(board.x+60))).toBeLessThan(1);
+  expect(Math.abs(ring.y+13-(board.y+40))).toBeLessThan(1);
+  await area.getByRole('button',{name:'橡皮擦'}).hover();
+  await expect(range).toBeHidden();
+  await stroke();
+  expect(await ink(draft)).toBe(false);
+  await area.getByRole('button',{name:'畫筆'}).click();
+  await stroke();
+  await page.getByRole('button',{name:'交卷看結果'}).click();
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await page.getByRole('radio',{name:'4 × 3',exact:true}).check();
+  const entries={'被乘數':'2','乘數':'5','積':'10','計算結果':'56','8 × 1 的積':'8','8 × 3 的積':'24','8 × 6 的積':'48','8 × 9 的積':'72','每盒顆數':'6','盒數':'7','共有幾顆':'42'};
+  for(const [name,value] of Object.entries(entries))await page.getByRole('spinbutton',{name,exact:true}).fill(value);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole('button',{name:'交卷看結果'}).click();
+  await expect(page.getByRole('status')).toHaveText('答對 4 / 5 題');
+  await expect(page.getByText('正確算式是 3 × 4。',{exact:false})).toBeVisible();
+  expect(await ink(draft)).toBe(true);
+  await expect(area.getByRole('button',{name:'畫筆'})).toBeDisabled();
+  await draft.hover({position:{x:60,y:40}});
+  await expect(penCursor).toBeHidden();
+  await expect(draft).toHaveCSS('cursor','auto');
+  await page.getByRole('button',{name:'重做這份試卷'}).click();
+  expect(await ink(draft)).toBe(false);
+  await expect(page.getByRole('spinbutton',{name:'被乘數',exact:true})).toHaveValue('');
+});

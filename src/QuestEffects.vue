@@ -6,9 +6,9 @@ import opened from './assets/quest/open.webp';
 import board from './assets/quest/board.webp';
 import key from './assets/quest/key.webp';
 
-const props=defineProps({embedded:Boolean,earned:{type:Number,default:0}});
-const emit=defineEmits(['claimed']);
-const count=ref(0), landing=ref(0), phase=ref('idle'), muted=ref(false);
+const props=defineProps({embedded:Boolean,earned:{type:Number,default:0},keyTotal:{type:Number,default:5},initialCount:{type:Number,default:0},initialOpened:Boolean});
+const emit=defineEmits(['claimed','opened']);
+const count=ref(props.initialCount), landing=ref(0), phase=ref(props.initialOpened?'opened':'idle'), muted=ref(false);
 let timer, audio, bus;
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sequence={
@@ -37,16 +37,16 @@ function sound(kind,delay=0){
 }
 function toggleMute(){muted.value=!muted.value;if(bus)bus.gain.value=muted.value?0:.7;}
 function collect(){
-  if(phase.value!=='idle'||count.value===5||(props.embedded&&count.value>=props.earned))return;
+  if(phase.value!=='idle'||count.value===props.keyTotal||(props.embedded&&count.value>=props.earned))return;
   landing.value=count.value+1;phase.value='collect';sound('key');
   const finish=()=>{count.value=landing.value;phase.value='idle';emit('claimed',count.value);};
   if(reduced())finish();else timer=setTimeout(finish,680);
 }
 function open(){
-  if(phase.value!=='idle'||count.value!==5)return;
+  if(phase.value!=='idle'||count.value!==props.keyTotal)return;
   const duration=reduced()?0:480;
   phase.value='unlock';sound('treasure',duration/1000);
-  const finish=()=>{phase.value='opened';};
+  const finish=()=>{phase.value='opened';emit('opened');};
   if(duration)timer=setTimeout(finish,duration);else finish();
 }
 function reset(){clearTimeout(timer);count.value=0;phase.value='idle';if(audio){audio.close().catch(()=>{});audio=null;bus=null;}}
@@ -77,16 +77,16 @@ onUnmounted(reset);
       <div class="quest-board" aria-hidden="true">
         <img :src="board" alt="">
         <div class="quest-slots">
-          <div v-for="n in 5" :key="n"><img v-if="n<=count" :src="key" alt=""></div>
+          <div v-for="n in keyTotal" :key="n"><img v-if="n<=count" :src="key" alt=""></div>
         </div>
         <div v-if="phase==='collect'" class="quest-flying" :style="{'--destination':(15+(landing-1)*17.5)+'%'}"><img :src="key" alt=""><span>✦</span><span>✧</span></div>
       </div>
     </div>
-    <p class="quest-progress" role="status">鑰匙 {{ count }} / 5<span v-if="phase==='opened'"> · 寶箱已開啟</span></p>
+    <p class="quest-progress" role="status">鑰匙 {{ count }} / {{ keyTotal }}<span v-if="phase==='opened'"> · 寶箱已開啟</span></p>
     <strong v-if="phase==='opened'" class="quest-award">時間小達人</strong>
     <div class="quest-actions">
-      <button type="button" :disabled="phase!=='idle'||count===5||(embedded&&count>=earned)" @click="collect">領取鑰匙</button>
-      <button type="button" :disabled="phase!=='idle'||count!==5" @click="open">打開寶箱</button>
+      <button type="button" :disabled="phase!=='idle'||count===keyTotal||(embedded&&count>=earned)" @click="collect">領取鑰匙</button>
+      <button type="button" :disabled="phase!=='idle'||count!==keyTotal" @click="open">打開寶箱</button>
       <button v-if="!embedded" type="button" @click="reset">重設</button>
     </div>
   </component>

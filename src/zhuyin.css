@@ -15,6 +15,8 @@ h1,h2,h3,p,button,label,legend{line-height:1.9}
 .card-top{gap:12px;flex-wrap:wrap}.tag{font-size:14px}.question-count{white-space:nowrap}
 .clock-wrap p{white-space:normal;line-height:2}
 fieldset{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.question-bank-upload{min-height:64px;max-width:100%}
+.question-bank-upload::file-selector-button{min-height:64px;cursor:pointer}
 .option>span{pointer-events:none}
 .option>span:nth-of-type(2){min-width:0;overflow-wrap:anywhere}
 .legend>span{flex-wrap:nowrap}.legend{gap:12px;flex-wrap:wrap}
