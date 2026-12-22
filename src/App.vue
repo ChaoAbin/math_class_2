@@ -4,9 +4,8 @@ const QuestEffects=defineAsyncComponent(()=>import('./QuestEffects.vue'));
 import defaultBank from './data/questions.json';
 import defaultAnswers from './data/answers.json';
 import {parseQuestionTemplate} from './questionTemplate.js';
-import {annotate} from './zhuyin.js';
+import {withBpmfVariants} from './zhuyin.js';
 const bank=ref(defaultBank), answers=ref(defaultAnswers), uploadError=ref(''), imported=ref(false);
-const annotated=computed(()=>{try{annotate(q.value.prompt);return true;}catch{return false;}});
 function downloadTemplate(){
   const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,questions:defaultBank,answers:defaultAnswers},null,2)],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download='question-template.json';link.click();
@@ -27,7 +26,6 @@ function useBank(items,solutions,custom=false){
   weights.value=categories.map(()=>1);total.value=Math.min(20,items.length);
 }
 import ClockFace from './ClockFace.vue';
-import ZhuyinText from './ZhuyinText.js';
 import {categories,allocate,makePaper,complete,isCorrect,questionPoints,scorePoints,formatScore} from './quiz.js';
 const enabled=ref(categories.map(()=>true)),weights=ref(categories.map(()=>1));
 const total=ref(20);
@@ -218,10 +216,9 @@ function retry(){selected.value={};submitted.value=false;go(0);}
 <span v-if="challenge" class="question-points">第 {{ stage }} / {{ stages }} 關 · 鑰匙 {{ claimed }} / {{ stages }}</span>
 <span v-else class="question-points">本題 {{ currentPoints }} 分</span>
 </div>
- <h2 ref="heading" tabindex="-1">
-<ZhuyinText v-if="annotated" :text="q.prompt" />
-<span v-else>{{ q.prompt }}</span>
-</h2>
+ <h2 ref="heading" tabindex="-1" :aria-label="q.prompt">
+ <span class="bpmf-prompt" aria-hidden="true">{{ withBpmfVariants(q.prompt) }}</span>
+ </h2>
  <div v-if="q.clock" class="clock-wrap">
 <ClockFace :clock="q.clock" />
 <p>

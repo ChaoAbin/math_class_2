@@ -15,5 +15,11 @@ test('downloads editable JSON, imports it, and keeps it after an invalid upload'
  await upload.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{')});
  await expect(page.getByRole('alert')).toHaveText('無法讀取 JSON 格式。');
  await page.getByRole('button',{name:'開始聖誕闖關'}).click();
- await expect(page.getByRole('heading',{name:'猩猩自訂題目'})).toBeVisible();
+ const prompt=page.getByRole('heading',{name:'猩猩自訂題目'});
+ await expect(prompt).toBeVisible();
+ await expect(prompt.locator('.bpmf-prompt')).toHaveCSS('font-family',/BpmfIansui/);
+ expect(await page.evaluate(async()=>{
+  await document.fonts.ready;
+  return [...document.fonts].some(font=>font.family==='BpmfIansui'&&font.status==='loaded');
+ })).toBe(true);
 });
