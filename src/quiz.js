@@ -1,11 +1,11 @@
 export const categories=[['original','原有綜合練習'],['true-false','是非判斷'],['clock-fill','看鐘填時間'],['hand-concepts','指針與刻度概念'],['elapsed-life','時間經過與生活應用']];
 function shuffle(items,rng){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
-export function makePaper(bank,weights,rng=Math.random,total=20){
- const available=categories.map(([category])=>bank.filter(q=>(q.category||'original')===category).length);
+export function makePaper(bank,weights,rng=Math.random,total=20,paperCategories=categories){
+ const available=paperCategories.map(([category])=>bank.filter(q=>(q.category||'original')===category).length);
  if(total>available.reduce((sum,count,i)=>sum+(weights[i]>0?count:0),0))throw new Error('題庫容量不足');
  const counts=allocate(weights,total);
  if(counts.some((count,i)=>count>available[i]))throw new Error('題庫容量不足');
- return shuffle(categories.flatMap(([category],i)=>shuffle(bank.filter(q=>(q.category||'original')===category),rng).slice(0,counts[i])),rng);
+ return shuffle(paperCategories.flatMap(([category],i)=>shuffle(bank.filter(q=>(q.category||'original')===category),rng).slice(0,counts[i])),rng);
 }
 export function complete(q,value){
  if(!q.fields)return q.options.includes(value);

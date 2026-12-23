@@ -19,8 +19,8 @@ defineProps({view:Object});
       <a class="unit-card multiplication" href="?unit=multiplication">
         <span class="unit-icon" aria-hidden="true">×</span>
         <h2>1～9 的乘法</h2>
-        <p>練習連加、乘法圓盤和生活應用題。</p>
-        <span class="unit-action">試作 5 題 →</span>
+        <p>自選乘法表與題型，開始自由練習或挑戰寶箱。</p>
+        <span class="unit-action">進入測驗 →</span>
       </a>
     </div>
   </main>

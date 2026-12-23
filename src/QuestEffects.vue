@@ -6,7 +6,7 @@ import opened from './assets/quest/open.webp';
 import board from './assets/quest/board.webp';
 import key from './assets/quest/key.webp';
 
-const props=defineProps({embedded:Boolean,earned:{type:Number,default:0},keyTotal:{type:Number,default:5},initialCount:{type:Number,default:0},initialOpened:Boolean});
+const props=defineProps({embedded:Boolean,earned:{type:Number,default:0},keyTotal:{type:Number,default:5},initialCount:{type:Number,default:0},initialOpened:Boolean,awardLabel:{type:String,default:'時間小達人'}});
 const emit=defineEmits(['claimed','opened']);
 const count=ref(props.initialCount), landing=ref(0), phase=ref(props.initialOpened?'opened':'idle'), muted=ref(false);
 let timer, audio, bus;
@@ -83,7 +83,7 @@ onUnmounted(reset);
       </div>
     </div>
     <p class="quest-progress" role="status">鑰匙 {{ count }} / {{ keyTotal }}<span v-if="phase==='opened'"> · 寶箱已開啟</span></p>
-    <strong v-if="phase==='opened'" class="quest-award">時間小達人</strong>
+    <strong v-if="phase==='opened'" class="quest-award">{{ awardLabel }}</strong>
     <div class="quest-actions">
       <button type="button" :disabled="phase!=='idle'||count===keyTotal||(embedded&&count>=earned)" @click="collect">領取鑰匙</button>
       <button type="button" :disabled="phase!=='idle'||count!==keyTotal" @click="open">打開寶箱</button>

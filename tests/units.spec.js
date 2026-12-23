@@ -12,7 +12,7 @@ for(const width of [375,768,1024])test(`乘法示範可作答、批改和重做�
   await page.setViewportSize({width,height:900});
   await page.goto('/');
   await page.getByRole('link',{name:/1～9 的乘法/}).click();
-  await expect(page.getByRole('spinbutton')).toHaveCount(0);
+  await expect(page.locator('article').getByRole('spinbutton')).toHaveCount(0);
   await page.getByRole('button',{name:'開始乘法試作'}).click();
   const drafts=page.locator('canvas');
   await expect(drafts).toHaveCount(5);
