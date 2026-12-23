@@ -1,59 +1,42 @@
 <script setup>
-import {ref} from 'vue';
+import {onBeforeUnmount,onMounted,ref,watch} from 'vue';
+import Atrament,{MODE_DISABLED,MODE_DRAW,MODE_ERASE} from 'atrament';
 
 const props=defineProps({label:{type:String,required:true},locked:Boolean});
 const canvas=ref(null),tool=ref('pen');
 const eraserDiameter=26;
 const cursor=ref(null);
-let active=null;
+let board;
 
-function point(event){
-  const el=canvas.value,rect=el.getBoundingClientRect();
-  const u=(event.clientX-rect.left)/rect.width;
-  const v=(event.clientY-rect.top)/rect.height;
-  return {u,v,x:u*el.width,y:v*el.height};
+// Disable pointer smoothing so the stroke and eraser preview share the contact point.
+class DirectAtrament extends Atrament{
+  getSmoothingFactor(){return 0;}
 }
-function track(position){
-  const {u,v}=position;
-  cursor.value=u>=0&&v>=0&&u<1&&v<1?position:null;
+function syncTool(){
+  if(!board)return;
+  board.mode=props.locked?MODE_DISABLED:tool.value==='eraser'?MODE_ERASE:MODE_DRAW;
+  board.weight=tool.value==='eraser'?eraserDiameter:3;
+  if(props.locked)cursor.value=null;
 }
-function draw(from,to,mode){
-  const ctx=canvas.value.getContext('2d');
-  const width=(mode==='eraser'?eraserDiameter:3)*canvas.value.width/canvas.value.getBoundingClientRect().width;
-  ctx.globalCompositeOperation=mode==='eraser'?'destination-out':'source-over';
-  ctx.fillStyle=ctx.strokeStyle='#24364b';
-  ctx.beginPath();
-  if(from.x===to.x&&from.y===to.y){
-    ctx.arc(to.x,to.y,width/2,0,2*Math.PI);
-    ctx.fill();
-  }else{
-    ctx.lineWidth=width;
-    ctx.lineCap='round';
-    ctx.moveTo(from.x,from.y);
-    ctx.lineTo(to.x,to.y);
-    ctx.stroke();
-  }
-}
-function start(event){
-  if(props.locked||active||event.button!==0)return;
-  const position=point(event);
-  active={id:event.pointerId,position,mode:tool.value};
-  canvas.value.setPointerCapture(event.pointerId);
-  track(position);
-  draw(position,position,active.mode);
-}
-function move(event){
-  if(props.locked||(active&&active.id!==event.pointerId))return;
-  const position=point(event);
-  track(position);
-  if(!active)return;
-  draw(active.position,position,active.mode);
-  active.position=position;
+onMounted(()=>{
+  board=new DirectAtrament(canvas.value,{
+    color:'#24364b',adaptiveStroke:false,pressureLow:1,pressureHigh:1,
+  });
+  // Let the component stylesheet restore scrolling on the locked canvas.
+  canvas.value.style.removeProperty('touch-action');
+  syncTool();
+});
+watch([tool,()=>props.locked],syncTool,{flush:'sync'});
+onBeforeUnmount(()=>board?.destroy());
+
+function track(event){
+  if(props.locked||!event.isPrimary)return;
+  const el=canvas.value;
+  const u=event.offsetX/el.offsetWidth,v=event.offsetY/el.offsetHeight;
+  cursor.value=u>=0&&v>=0&&u<1&&v<1?{u,v}:null;
 }
 function finish(event){
-  if(active?.id!==event.pointerId)return;
-  active=null;
-  if(event.pointerType==='touch'||event.type==='pointercancel')cursor.value=null;
+  if(event.isPrimary&&(event.pointerType==='touch'||event.type==='pointercancel'))cursor.value=null;
 }
 </script>
 
@@ -66,9 +49,9 @@ function finish(event){
     </div>
     <div class="surface">
     <canvas ref="canvas" width="1600" height="640" :class="{locked}"
-      @pointerenter="move" @pointerleave="cursor=null"
-      :aria-label="`${label}手寫區`" role="img" @pointerdown="start" @pointermove="move"
-      @pointerup="move($event); finish($event)" @pointercancel="finish" @lostpointercapture="finish">
+      @pointerenter="track" @pointerleave="cursor=null"
+      :aria-label="`${label}手寫區`" role="img" @pointerdown="track" @pointermove="track"
+      @pointerup="finish" @pointercancel="finish">
       這個瀏覽器不支援手寫草稿，仍可在下方作答。
     </canvas>
     <span v-if="cursor&&!locked" class="tool-cursor" aria-hidden="true"
